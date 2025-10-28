@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>요약 및 강의 전체 결론</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            overflow: hidden;
+        }
+        .slide-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #90cdf4;
+            margin-bottom: 1.5rem;
+        }
+        .explanation {
+            background-color: #3f475a;
+            padding: 1rem 1.5rem;
+            border-left: 5px solid #63b3ed;
+            margin-top: 1rem;
+            font-size: 1.4rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        th, td {
+            border: 1px solid #4a5568;
+            padding: 0.5rem;
+            text-align: center;
+        }
+        th {
+            background-color: #4a5568;
+            color: #90cdf4;
+            font-size: 1.3rem;
+        }
+        td {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <h1 class="slide-title"><i class="fas fa-graduation-cap mr-3"></i>요약 및 강의 전체 결론</h1>
+        <div class="w-full">
+            <div class="explanation text-center text-xl font-bold">
+                <p>에너지 최소화 ⇔ 확률적 사후 최대화(MAP) ⇔ ELBO 최적화(VAE)</p>
+            </div>
+            <div class="w-full bg-gray-800 p-4 rounded-lg shadow-lg mt-4">
+                <table>
+                    <thead>
+                        <tr><th>고전적 항</th><th>확률적 대응</th><th>의미</th></tr>
+                    </thead>
+                    <tbody>
+                        <tr><td>데이터항</td><td><code>-log p(x|z)</code></td><td rowspan="2" class="align-middle">복잡도 제어, prior 반영</td></tr>
+                        <tr><td>스무스니스항 / 정칙화항</td><td><code>D_KL</code></td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="explanation mt-4 text-lg">
+                <p class="font-bold text-blue-300 mb-2">결론:</p>
+                <p>Optical Flow, TV Regularization, Blind Deconvolution, VAE는 모두 <strong>“데이터 적합성 + 제약(regularization)”</strong>의 변분적 원리를 공유하며, VAE는 이를 확률적 생성 모델 학습으로 확장한 최종 형태이다.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

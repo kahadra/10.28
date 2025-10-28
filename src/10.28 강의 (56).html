@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>직관적 비교</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            overflow: hidden;
+        }
+        .slide-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #90cdf4;
+            margin-bottom: 1.5rem;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin-top: 1rem;
+        }
+        th, td {
+            border: 1px solid #4a5568;
+            padding: 0.75rem;
+            text-align: center;
+        }
+        th {
+            background-color: #4a5568;
+            color: #90cdf4;
+            font-size: 1.5rem;
+        }
+        td {
+            font-size: 1.3rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <h1 class="slide-title"><i class="fas fa-equals mr-3"></i>직관적 비교</h1>
+        <div class="w-full bg-gray-800 p-4 rounded-lg shadow-lg">
+            <table>
+                <thead>
+                    <tr>
+                        <th>항목</th>
+                        <th>역할</th>
+                        <th>수학적 표현</th>
+                        <th>해석</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="font-bold">데이터항</td>
+                        <td>모델 적합성</td>
+                        <td><code>-log p(I|R,K)</code></td>
+                        <td rowspan="3" class="align-middle border-l-2 border-blue-300">확률 모델 ↔<br>변분 최소화의<br>등가 관계</td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold">사전항(prior)</td>
+                        <td>해 안정화</td>
+                        <td><code>-log p(R), -log p(K)</code></td>
+                    </tr>
+                    <tr>
+                        <td class="font-bold">목적</td>
+                        <td>MAP 최대화</td>
+                        <td><code>arg min E(R,K)</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>

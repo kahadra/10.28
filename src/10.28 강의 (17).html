@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>문제 배경 – L2 정칙화의 한계</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            overflow: hidden;
+        }
+        .slide-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #90cdf4;
+            margin-bottom: 1.5rem;
+        }
+        .part-title {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: #a0aec0;
+            margin-bottom: 1.5rem;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #cbd5e0;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #63b3ed;
+            padding-bottom: 0.5rem;
+            width: 100%;
+        }
+        .math-block {
+            background-color: #4a5568;
+            padding: 1.25rem 2rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: left;
+            color: #a0aec0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .explanation {
+            background-color: #3f475a;
+            padding: 0.75rem 1.5rem;
+            border-left: 5px solid #F56565; /* Red for limitations */
+            margin-top: 1rem;
+            font-size: 1.4rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <h2 class="part-title">🎓 Ⅱ. Total Variation Regularization (Lecture 48–52)</h2>
+        <h1 class="slide-title"><i class="fas fa-exclamation-triangle mr-3"></i>문제 배경 – L2 정칙화의 한계</h1>
+        <div class="w-full">
+            <div class="math-block">
+                <code>E_L2 = (1/2λ)∬(R̂(x,y)−I(x,y))² dxdy + ∬∣∇R̂(x,y)∣² dxdy</code>
+            </div>
+            <div class="section-title">의미</div>
+            <div class="explanation">
+                <ul class="space-y-2">
+                    <li class="flex items-start"><i class="fas fa-times-circle text-red-400 mt-1 mr-3"></i><span>L2-norm 기반 평활화는 노이즈를 잘 억제하지만, <strong>경계(edge)도 함께 흐려짐 (blur 현상).</strong></span></li>
+                    <li class="flex items-start"><i class="fas fa-times-circle text-red-400 mt-1 mr-3"></i><span>결과적으로 <strong>edge-preserving restoration이 불가능</strong>하다는 한계 발생.</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

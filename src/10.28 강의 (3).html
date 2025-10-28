@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>복습: 다변수 함수의 1차 Taylor 전개</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #2d3748; /* Tailwind gray-800 */
+            color: #e2e8f0; /* Tailwind gray-200 */
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            overflow: hidden;
+            position: relative;
+        }
+        .slide-title {
+            font-size: 3.5rem; /* 56px */
+            font-weight: 700;
+            color: #90cdf4; /* Tailwind blue-300 */
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-size: 2.2rem; /* 36px */
+            font-weight: 600;
+            color: #cbd5e0; /* Tailwind gray-300 */
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #63b3ed;
+            padding-bottom: 0.5rem;
+            width: 100%;
+        }
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            font-size: 1.8rem; /* 28px */
+            line-height: 1.6;
+        }
+        .math-block {
+            background-color: #4a5568; /* Tailwind gray-700 */
+            padding: 1.5rem 2.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 2.2rem;
+            text-align: center;
+            color: #a0aec0; /* Tailwind gray-400 */
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .math-block code {
+            color: #a0aec0;
+            font-weight: 500;
+        }
+        .list-item {
+            margin-left: 2rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        .list-icon {
+            color: #63b3ed;
+            margin-right: 1rem;
+            font-size: 2rem;
+            margin-top: 0.2rem;
+        }
+        .explanation {
+            background-color: #3f475a; /* Slightly lighter gray-800 */
+            padding: 1rem 2rem;
+            border-left: 5px solid #63b3ed;
+            margin-top: 1rem;
+            font-size: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <h1 class="slide-title"><i class="fas fa-redo-alt mr-3"></i>복습: 다변수 함수의 1차 Taylor 전개</h1>
+        
+        <div class="content-area">
+            <div class="math-block">
+                <code>f(x+Δx, y+Δy) ≈ f(x,y) + fₓ(x,y)Δx + f_y(x,y)Δy</code>
+            </div>
+            <div class="section-title">수식 의미</div>
+            <div class="list-item">
+                <i class="fas fa-compress-alt list-icon"></i>
+                <p>주어진 점 근처에서의 함수 근사.</p>
+            </div>
+            <div class="section-title mt-6">보충 설명</div>
+            <div class="explanation">
+                <ul class="list-disc list-inside ml-4 text-xl">
+                    <li><i class="fas fa-long-arrow-alt-right mr-2"></i><code>fₓ</code>, <code>f_y</code>는 x, y 방향 기울기.</li>
+                    <li><i class="fas fa-long-arrow-alt-right mr-2"></i><code>Δx</code>, <code>Δy</code>가 작을수록 근사가 정확.</li>
+                    <li><i class="fas fa-long-arrow-alt-right mr-2"></i>Optical Flow에서는 <code>f → I₁</code>, <code>Δx → u₁</code>, <code>Δy → u₂</code>로 대체.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>시각적 구조</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            overflow: hidden;
+        }
+        .slide-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #90cdf4;
+            margin-bottom: 2rem;
+        }
+        .flow-box {
+            background-color: #4a5568;
+            padding: 1rem 1.5rem;
+            border-radius: 0.5rem;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+        }
+        .explanation {
+            background-color: #3f475a;
+            padding: 1rem 1.5rem;
+            border-left: 5px solid #63b3ed;
+            margin-top: 1rem;
+            font-size: 1.4rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <h1 class="slide-title"><i class="fas fa-project-diagram mr-3"></i>시각적 구조</h1>
+        <div class="w-full flex items-center justify-center space-x-4 text-xl font-semibold">
+            <div class="flow-box">입력 x</div>
+            <i class="fas fa-long-arrow-alt-right text-3xl text-gray-500"></i>
+            <div class="flow-box bg-blue-800">인코더 q_φ(z|x)</div>
+            <i class="fas fa-long-arrow-alt-right text-3xl text-gray-500"></i>
+            <div class="flow-box bg-yellow-600">잠재 z</div>
+            <i class="fas fa-long-arrow-alt-right text-3xl text-gray-500"></i>
+            <div class="flow-box bg-green-800">디코더 p_θ(x|z)</div>
+            <i class="fas fa-long-arrow-alt-right text-3xl text-gray-500"></i>
+            <div class="flow-box">재구성 x̂</div>
+        </div>
+        <div class="w-full mt-8">
+             <div class="explanation text-lg">
+                <ul class="space-y-3">
+                    <li class="flex items-start"><i class="fas fa-arrow-right text-blue-400 mt-1 mr-3"></i><span><strong>인코더:</strong> 데이터 → 잠재 분포 파라미터 (μ,σ).</span></li>
+                    <li class="flex items-start"><i class="fas fa-random text-yellow-400 mt-1 mr-3"></i><span><strong>샘플링:</strong> Reparameterization Trick.</span></li>
+                    <li class="flex items-start"><i class="fas fa-arrow-left text-green-400 mt-1 mr-3"></i><span><strong>디코더:</strong> z → 복원 x̂.</span></li>
+                    <li class="flex items-start"><i class="fas fa-calculator text-red-400 mt-1 mr-3"></i><span><strong>손실:</strong> Reconstruction + KL.</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

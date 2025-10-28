@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>요약</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            overflow: hidden;
+        }
+        .slide-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #90cdf4;
+            margin-bottom: 1.5rem;
+        }
+        .explanation {
+            background-color: #3f475a;
+            padding: 1rem 1.5rem;
+            border-left: 5px solid #63b3ed;
+            margin-top: 1rem;
+            font-size: 1.4rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <h1 class="slide-title"><i class="fas fa-check-double mr-3"></i>Ⅴ. Blind Deconvolution 요약</h1>
+        <div class="w-full">
+            <div class="explanation text-lg">
+                <ul class="space-y-3">
+                    <li class="flex items-start"><i class="fas fa-bullseye text-blue-300 mt-1 mr-3"></i><span><strong>Blind Deconvolution</strong>은 <code>I = K∗R+n</code>의 역문제를 확률적 <strong>MAP 관점</strong>에서 해결.</span></li>
+                    <li class="flex items-start"><i class="fas fa-tasks text-blue-300 mt-1 mr-3"></i><span>로그 <strong>우도항</strong>은 데이터 적합성, <strong>사전항</strong>은 안정화 역할.</span></li>
+                    <li class="flex items-start"><i class="fas fa-link text-green-400 mt-1 mr-3"></i><span><strong>변분 해석</strong>과 <strong>확률 해석</strong>이 수학적으로 동일한 구조를 가짐.</span></li>
+                    <li class="flex items-start"><i class="fas fa-arrow-right text-yellow-400 mt-1 mr-3"></i><span>이후 <strong>VAE(Variational Autoencoder)</strong>에서도 동일한 확률–변분 결합 프레임워크가 사용됨.</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

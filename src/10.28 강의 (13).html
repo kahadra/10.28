@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>반복 최적화 (Horn–Schunck Iteration)</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #2d3748;
+            color: #e2e8f0;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            overflow: hidden;
+        }
+        .slide-title {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #90cdf4;
+            margin-bottom: 1.5rem;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: #cbd5e0;
+            margin-bottom: 0.75rem;
+            border-bottom: 2px solid #63b3ed;
+            padding-bottom: 0.5rem;
+            width: 100%;
+        }
+        .math-block {
+            background-color: #4a5568;
+            padding: 1.25rem 2rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-size: 1.8rem;
+            text-align: left;
+            color: #a0aec0;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .math-block pre code {
+            color: #a0aec0;
+            font-weight: 500;
+        }
+        .explanation {
+            background-color: #3f475a;
+            padding: 0.75rem 1.5rem;
+            border-left: 5px solid #63b3ed;
+            margin-top: 0.75rem;
+            font-size: 1.4rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <h1 class="slide-title"><i class="fas fa-redo mr-3"></i>반복 최적화 (Horn–Schunck Iteration)</h1>
+        <div class="w-full">
+            <div class="math-block">
+                <pre><code>u₁ᵏ⁺¹ = u₁̄ᵏ − Iₓ(Iₓu₁̄ᵏ + Iᵧu₂̄ᵏ + Iₜ) / (λ + Iₓ² + Iᵧ²)</code></pre>
+                <pre class="mt-4"><code>u₂ᵏ⁺¹ = u₂̄ᵏ − Iᵧ(Iₓu₁̄ᵏ + Iᵧu₂̄ᵏ + Iₜ) / (λ + Iₓ² + Iᵧ²)</code></pre>
+            </div>
+            <div class="section-title">수식 단계</div>
+            <div class="explanation">
+                <p><i class="fas fa-calculator mr-2"></i>반복적 해법.</p>
+            </div>
+            <div class="section-title mt-5">의미</div>
+            <div class="explanation">
+                <p><i class="fas fa-lightbulb mr-2"></i>각 iteration마다 u₁, u₂를 주변 평균과 데이터항을 조합해 갱신하며 수렴.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

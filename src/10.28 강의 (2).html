@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>문제 정의: Optical Flow의 기본 가정</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .slide-container {
+            width: 1280px;
+            height: 720px;
+            background-color: #2d3748; /* Tailwind gray-800 */
+            color: #e2e8f0; /* Tailwind gray-200 */
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+            overflow: hidden;
+            position: relative;
+        }
+        .slide-title {
+            font-size: 3.5rem; /* 56px */
+            font-weight: 700;
+            color: #90cdf4; /* Tailwind blue-300 */
+            margin-bottom: 2rem;
+        }
+        .section-title {
+            font-size: 2.2rem; /* 36px */
+            font-weight: 600;
+            color: #cbd5e0; /* Tailwind gray-300 */
+            margin-bottom: 1.5rem;
+            border-bottom: 2px solid #63b3ed;
+            padding-bottom: 0.5rem;
+            width: 100%;
+        }
+        .content-area {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            font-size: 1.8rem; /* 28px */
+            line-height: 1.6;
+        }
+        .math-block {
+            background-color: #4a5568; /* Tailwind gray-700 */
+            padding: 1.5rem 2.5rem;
+            border-radius: 0.75rem;
+            margin-bottom: 1.5rem;
+            font-family: 'Noto Sans KR', sans-serif;
+            font-size: 2.2rem;
+            text-align: center;
+            color: #a0aec0; /* Tailwind gray-400 */
+            position: relative;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+        }
+        .math-block code {
+            color: #a0aec0;
+            font-weight: 500;
+        }
+        .list-item {
+            margin-left: 2rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: flex-start;
+        }
+        .list-icon {
+            color: #63b3ed;
+            margin-right: 1rem;
+            font-size: 2rem;
+            margin-top: 0.2rem;
+        }
+        .explanation {
+            background-color: #3f475a; /* Slightly lighter gray-800 */
+            padding: 1rem 2rem;
+            border-left: 5px solid #63b3ed;
+            margin-top: 1rem;
+            font-size: 1.5rem;
+            border-radius: 0.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="slide-container">
+        <h1 class="slide-title"><i class="fas fa-question-circle mr-3"></i>문제 정의: Optical Flow의 기본 가정</h1>
+        
+        <div class="content-area">
+            <div class="math-block">
+                <code>I₀(x,y) − I₁(x+u₁, y+u₂) ≈ 0</code>
+            </div>
+            <div class="section-title">수식 의미</div>
+            <div class="list-item">
+                <i class="fas fa-lightbulb list-icon"></i>
+                <p><strong>밝기 불변 가정 (Brightness Constancy):</strong> 두 시점의 동일한 물체 점은 위치만 바뀌고 밝기는 변하지 않는다.</p>
+            </div>
+            <div class="section-title mt-6">보충 설명</div>
+            <div class="explanation">
+                <p><i class="fas fa-info-circle mr-2"></i>이는 시간에 따른 밝기 변화가 물체 이동에 의한 것임을 전제로 하며, 영상의 움직임을 밝기 함수 \(I(x,y,t)\)의 공간-시간 변화로 모델링하는 기초식이다.</p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
